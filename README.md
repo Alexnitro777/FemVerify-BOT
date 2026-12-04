@@ -2,7 +2,7 @@
 
 Discord-бот для верификации участников через анкеты, с модерацией заявок и апелляциями. Дополнительно автоматически выдаёт роль за тег сервера (Server Tag) и защищает сервер с помощью каналов-ловушек (honeypot). Команды — слеш-команды (`/верификация`, `/апелляция`, `/внести` — owner; `/анкеты`, `/тег`, `/админстат` — staff; `/синхронизировать` — owner-id; `/амнистии`, `/выдатьчсп`, `/снятьчсп`, `/выдатьчсз`, `/снятьчсз`, `/выдатьчса`, `/снятьчса` — ststaff), данные хранятся во внешней **MySQL/MariaDB** (через `mysql2` + `drizzle-orm`). Бот **мультисерверный**: один процесс обслуживает все серверы, на которых он есть, а роли и каналы настраиваются для каждого сервера отдельно.
 
-> Краткий обзор всех возможностей — в [`docs/features.md`](docs/features.md). Подробный разбор всех сценариев верификации и апелляций — в [`docs/verification-and-appeals.md`](docs/verification-and-appeals.md). Справочник по правам доступа — в [`docs/permissions.md`](docs/permissions.md). Описание Gateway Intents — в [`docs/gateway-intents.md`](docs/gateway-intents.md). Текст заявки на intent — в [`docs/discord-intent-request.md`](docs/discord-intent-request.md).
+> Полное руководство пользователя — в [`docs/user-guide.md`](docs/user-guide.md). Краткий обзор всех возможностей — в [`docs/features.md`](docs/features.md). Подробный разбор всех сценариев верификации и апелляций — в [`docs/verification-and-appeals.md`](docs/verification-and-appeals.md). Справочник по правам доступа — в [`docs/permissions.md`](docs/permissions.md). Описание Gateway Intents — в [`docs/gateway-intents.md`](docs/gateway-intents.md). Текст заявки на intent — в [`docs/discord-intent-request.md`](docs/discord-intent-request.md).
 
 ## 1. Структура проекта
 
@@ -73,6 +73,7 @@ FemVerify-BOT/
 │   ├── commandRegistration.ts Регистрация slash-команд (по серверам)
 │   └── index.ts               Точка входа
 ├── docs/
+│   ├── user-guide.md                Полное руководство пользователя и обзор возможностей
 │   ├── features.md                  Краткий обзор возможностей
 │   ├── verification-and-appeals.md  Полный разбор сценариев верификации и апелляций
 │   ├── permissions.md               Справочник по уровням доступа и правам
