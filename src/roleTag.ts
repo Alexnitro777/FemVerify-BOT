@@ -84,9 +84,8 @@ async function sendTagLog(
       .setColor(added ? 0x57f287 : 0xed4245)
       .setAuthor({ name: member.user.tag, iconURL: member.user.displayAvatarURL() })
       .setTitle(added ? '🏷️ Выдана роль за тег сервера' : '🏷️ Снята роль за тег сервера')
-      .setDescription(`<@${userId}>`)
       .addFields(
-        { name: 'Участник', value: `${member.user.tag}\n\`${userId}\``, inline: true },
+        { name: 'Участник', value: `<@${userId}>`, inline: true },
         { name: 'Роль', value: roleId ? `<@&${roleId}>` : '—', inline: true },
         {
           name: 'Действие',
@@ -94,10 +93,10 @@ async function sendTagLog(
           inline: false,
         },
       )
-      .setFooter({ text: 'Тег сервера' })
+      .setFooter({ text: `ID: ${userId}` })
       .setTimestamp();
 
-    await (channel as TextChannel).send({ embeds: [embed] });
+    await (channel as TextChannel).send({ content: `<@${userId}>`, embeds: [embed] });
   } catch (err) {
     console.error(`[roleTag] не удалось отправить лог для ${userId}:`, err);
   }
