@@ -87,11 +87,6 @@ async function sendTagLog(
       .addFields(
         { name: 'Участник', value: `<@${userId}>`, inline: true },
         { name: 'Роль', value: roleId ? `<@&${roleId}>` : '—', inline: true },
-        {
-          name: 'Действие',
-          value: added ? 'Участник надел тег сервера.' : 'Участник снял тег сервера.',
-          inline: false,
-        },
       )
       .setFooter({ text: `ID: ${userId}` })
       .setTimestamp();
