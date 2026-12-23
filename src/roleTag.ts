@@ -82,7 +82,7 @@ async function sendTagLog(
 
     const embed = new EmbedBuilder()
       .setColor(added ? 0x57f287 : 0xed4245)
-      .setAuthor({ name: member.user.tag, iconURL: member.user.displayAvatarURL() })
+      .setAuthor({ name: member.user.tag, iconURL: member.displayAvatarURL() })
       .setTitle(added ? '🏷️ Выдана роль за тег сервера' : '🏷️ Снята роль за тег сервера')
       .addFields(
         { name: 'Участник', value: `<@${userId}>`, inline: true },
